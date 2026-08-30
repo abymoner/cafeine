@@ -1,0 +1,57 @@
+BUILD_DIR = .build/release
+APP_NAME = cafeine.app
+INSTALL_DIR = /Applications
+IDENTIFIER = local.cafeine.app
+
+.PHONY: all build install start stop clean
+
+all: build
+
+build:
+	swift build -c release
+
+install: build
+	rm -rf $(APP_NAME)
+	mkdir -p $(APP_NAME)/Contents/MacOS
+	cp $(BUILD_DIR)/cafeine $(APP_NAME)/Contents/MacOS/
+	chmod +x $(APP_NAME)/Contents/MacOS/cafeine
+	@printf '%s\n' \
+		'<?xml version="1.0" encoding="UTF-8"?>' \
+		'<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
+		'<plist version="1.0">' \
+		'<dict>' \
+		'	<key>CFBundleDevelopmentRegion</key>' \
+		'	<string>en</string>' \
+		'	<key>CFBundleExecutable</key>' \
+		'	<string>cafeine</string>' \
+		'	<key>CFBundleIdentifier</key>' \
+		'	<string>$(IDENTIFIER)</string>' \
+		'	<key>CFBundleName</key>' \
+		'	<string>cafeine</string>' \
+		'	<key>CFBundleDisplayName</key>' \
+		'	<string>cafeine</string>' \
+		'	<key>CFBundleInfoVersionKey</key>' \
+		'	<string>1.0</string>' \
+		'	<key>CFBundlePackageType</key>' \
+		'	<string>APPL</string>' \
+		'	<key>CFBundleShortVersionString</key>' \
+		'	<string>1.0</string>' \
+		'	<key>CFBundleVersion</key>' \
+		'	<string>1</string>' \
+		'	<key>LSMinimumSystemVersion</key>' \
+		'	<string>13.0</string>' \
+		'</dict>' \
+		'</plist>' > $(APP_NAME)/Contents/Info.plist
+	cp -R $(APP_NAME) $(INSTALL_DIR)/
+	@echo "Installed to $(INSTALL_DIR)/$(APP_NAME)"
+
+start:
+	(caffeinate -dim >/dev/null 2>&1 &)
+
+stop:
+	pkill -x caffeinate || true
+
+clean:
+	rm -rf .build
+	rm -rf $(APP_NAME)
+	rm -rf $(INSTALL_DIR)/$(APP_NAME)
