@@ -3,18 +3,23 @@ APP_NAME = cafeine.app
 INSTALL_DIR = /Applications
 IDENTIFIER = local.cafeine.app
 
-.PHONY: all build install start stop clean
+.PHONY: all build install start stop clean icns
 
 all: build
 
 build:
 	swift build -c release
 
-install: build
+icns:
+	python3 scripts/make_icon.py
+	python3 scripts/build_icns.py
+
+install: build icns
 	rm -rf $(APP_NAME)
-	mkdir -p $(APP_NAME)/Contents/MacOS
+	mkdir -p $(APP_NAME)/Contents/MacOS $(APP_NAME)/Contents/Resources
 	cp $(BUILD_DIR)/cafeine $(APP_NAME)/Contents/MacOS/
 	chmod +x $(APP_NAME)/Contents/MacOS/cafeine
+	cp .build/cafeine.icns $(APP_NAME)/Contents/Resources/cafeine.icns
 	@printf '%s\n' \
 		'<?xml version="1.0" encoding="UTF-8"?>' \
 		'<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
@@ -34,6 +39,8 @@ install: build
 		'	<string>1.0</string>' \
 		'	<key>CFBundlePackageType</key>' \
 		'	<string>APPL</string>' \
+		'	<key>CFBundleIconFile</key>' \
+		'	<string>cafeine</string>' \
 		'	<key>CFBundleShortVersionString</key>' \
 		'	<string>1.0</string>' \
 		'	<key>CFBundleVersion</key>' \

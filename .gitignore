@@ -1,5 +1,8 @@
 # Build artifacts
 .build/
 
+# Generated app bundle
+cafeine.app/
+
 # macOS metadata
 .DS_Store
