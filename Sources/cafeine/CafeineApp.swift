@@ -36,8 +36,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         dotView.isHidden = true
         button.addSubview(dotView)
         NSLayoutConstraint.activate([
-            dotView.widthAnchor.constraint(equalToConstant: 8),
-            dotView.heightAnchor.constraint(equalToConstant: 8),
+            dotView.widthAnchor.constraint(equalToConstant: 12),
+            dotView.heightAnchor.constraint(equalToConstant: 12),
             dotView.trailingAnchor.constraint(equalTo: button.trailingAnchor, constant: -2),
             dotView.centerYAnchor.constraint(equalTo: button.centerYAnchor),
         ])
@@ -100,18 +100,19 @@ final class DotView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         super.draw(dirtyRect)
         let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        // High-contrast ring so the dot stands out on both light and dark menu bars.
         let ringColor: NSColor = isDark
-            ? NSColor(white: 0.35, alpha: 1.0)
-            : NSColor(white: 0.75, alpha: 1.0)
+            ? NSColor(white: 0.85, alpha: 1.0)
+            : NSColor(white: 0.25, alpha: 1.0)
         let dotColor = NSColor.systemGreen
 
         let rect = bounds.insetBy(dx: 1, dy: 1)
         let ring = NSBezierPath(ovalIn: rect)
-        ring.lineWidth = 1
+        ring.lineWidth = 1.5
         ringColor.setStroke()
         ring.stroke()
 
-        let dotRect = rect.insetBy(dx: 2, dy: 2)
+        let dotRect = rect.insetBy(dx: 2.5, dy: 2.5)
         let dot = NSBezierPath(ovalIn: dotRect)
         dotColor.setFill()
         dot.fill()
