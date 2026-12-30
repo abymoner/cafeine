@@ -9,7 +9,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         buildMenu()
+        // Opening the app automatically turns caffeine ON.
+        try? manager.start()
         refresh()
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        // Quitting the app turns caffeine OFF.
+        manager.stop()
     }
 
     // MARK: - UI
