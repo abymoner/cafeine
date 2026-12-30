@@ -47,6 +47,8 @@ install: build icns
 		'	<string>1</string>' \
 		'	<key>LSMinimumSystemVersion</key>' \
 		'	<string>11.0</string>' \
+		'	<key>LSUIElement</key>' \
+		'	<true/>' \
 		'</dict>' \
 		'</plist>' > $(APP_NAME)/Contents/Info.plist
 	cp -R $(APP_NAME) $(INSTALL_DIR)/
