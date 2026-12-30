@@ -58,11 +58,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
+        let aboutItem = NSMenuItem(title: "À propos", action: nil, keyEquivalent: "")
+        aboutItem.submenu = buildAboutMenu()
+        menu.addItem(aboutItem)
+
+        menu.addItem(.separator())
+
         let quitItem = NSMenuItem(title: "Quitter", action: #selector(AppDelegate.quitApp), keyEquivalent: "q")
         quitItem.target = self
         menu.addItem(quitItem)
 
         statusItem.menu = menu
+    }
+
+    private func buildAboutMenu() -> NSMenu {
+        let aboutMenu = NSMenu()
+        aboutMenu.title = "À propos"
+        aboutMenu.autoenablesItems = false
+
+        let nameItem = NSMenuItem(title: "cafeine", action: nil, keyEquivalent: "")
+        nameItem.isEnabled = false
+        aboutMenu.addItem(nameItem)
+
+        let authorItem = NSMenuItem(title: "Abym", action: nil, keyEquivalent: "")
+        authorItem.isEnabled = false
+        aboutMenu.addItem(authorItem)
+
+        let versionItem = NSMenuItem(title: "Version 1.0", action: nil, keyEquivalent: "")
+        versionItem.isEnabled = false
+        aboutMenu.addItem(versionItem)
+
+        return aboutMenu
     }
 
     private func refresh() {
