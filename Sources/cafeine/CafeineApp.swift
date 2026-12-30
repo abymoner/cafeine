@@ -58,8 +58,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
-        let aboutItem = NSMenuItem(title: "À propos", action: nil, keyEquivalent: "")
-        aboutItem.submenu = buildAboutMenu()
+        let aboutItem = NSMenuItem(title: "À propos", action: #selector(AppDelegate.showAbout), keyEquivalent: "")
+        aboutItem.target = self
         menu.addItem(aboutItem)
 
         menu.addItem(.separator())
@@ -69,26 +69,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(quitItem)
 
         statusItem.menu = menu
-    }
-
-    private func buildAboutMenu() -> NSMenu {
-        let aboutMenu = NSMenu()
-        aboutMenu.title = "À propos"
-        aboutMenu.autoenablesItems = false
-
-        let nameItem = NSMenuItem(title: "cafeine", action: nil, keyEquivalent: "")
-        nameItem.isEnabled = false
-        aboutMenu.addItem(nameItem)
-
-        let authorItem = NSMenuItem(title: "Abym", action: nil, keyEquivalent: "")
-        authorItem.isEnabled = false
-        aboutMenu.addItem(authorItem)
-
-        let versionItem = NSMenuItem(title: "Version 1.0", action: nil, keyEquivalent: "")
-        versionItem.isEnabled = false
-        aboutMenu.addItem(versionItem)
-
-        return aboutMenu
     }
 
     private func refresh() {
@@ -116,6 +96,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func quitApp(_ sender: Any) {
         NSApplication.shared.terminate(nil)
+    }
+
+    @objc func showAbout(_ sender: Any) {
+        let alert = NSAlert()
+        alert.messageText = "Cafeine - Abym - 2026"
+        alert.informativeText = "Application macOS de barre de menus pour empêcher la mise en veille."
+        alert.addButton(withTitle: "GitHub")
+        alert.addButton(withTitle: "Fermer")
+        let response = alert.runModal()
+        if response == .alertFirstButtonReturn {
+            NSWorkspace.shared.open(URL(string: "https://github.com/abymoner/cafeine")!)
+        }
     }
 }
 
