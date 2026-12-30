@@ -13,7 +13,7 @@ No Xcode, no code signing required. Pure Swift + AppKit built with SwiftPM.
 
 ## Requirements
 
-- macOS 13+ (uses SF Symbols via AppKit)
+- macOS 11+ (Big Sur, Apple Silicon; uses SF Symbols via AppKit)
 - Swift (Command Line Tools is enough — no Xcode needed to build)
 
 ## Build & install

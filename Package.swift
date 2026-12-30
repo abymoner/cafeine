@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "cafeine",
+    platforms: [.macOS(.v11)],
     targets: [
         .executableTarget(
             name: "cafeine"
