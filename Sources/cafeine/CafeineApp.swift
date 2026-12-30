@@ -5,10 +5,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var enableItem: NSMenuItem!
     private var disableItem: NSMenuItem!
+    private var dotView: DotView!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         buildMenu()
+        setupDot()
         // Opening the app automatically turns caffeine ON.
         try? manager.start()
         refresh()
@@ -25,6 +27,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard #available(macOS 11.0, *) else { return nil }
         let image = NSImage(systemSymbolName: name, accessibilityDescription: "cafeine")
         return image
+    }
+
+    private func setupDot() {
+        guard let button = statusItem.button else { return }
+        dotView = DotView()
+        dotView.translatesAutoresizingMaskIntoConstraints = false
+        dotView.isHidden = true
+        button.addSubview(dotView)
+        NSLayoutConstraint.activate([
+            dotView.widthAnchor.constraint(equalToConstant: 8),
+            dotView.heightAnchor.constraint(equalToConstant: 8),
+            dotView.trailingAnchor.constraint(equalTo: button.trailingAnchor, constant: -2),
+            dotView.centerYAnchor.constraint(equalTo: button.centerYAnchor),
+        ])
     }
 
     private func buildMenu() {
@@ -52,13 +68,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func refresh() {
         guard let button = statusItem.button else { return }
         let isOn = (manager.state() == .on)
-        if isOn {
-            button.title = " cafeine : ON"
-            button.image = symbolImage("cup.and.saucer.fill")
-        } else {
-            button.title = " cafeine : OFF"
-            button.image = symbolImage("cup.and.saucer")
-        }
+        // Keep the filled cup icon in both states; the green dot signals ON.
+        button.title = ""
+        button.image = symbolImage("cup.and.saucer.fill")
+        dotView?.isHidden = !isOn
         enableItem.isEnabled = !isOn
         disableItem.isEnabled = isOn
     }
@@ -77,6 +90,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func quitApp(_ sender: Any) {
         NSApplication.shared.terminate(nil)
+    }
+}
+
+/// Small green dot drawn on the status-bar button to indicate the ON state.
+final class DotView: NSView {
+    override var isFlipped: Bool { false }
+
+    override func draw(_ dirtyRect: NSRect) {
+        super.draw(dirtyRect)
+        let isDark = effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        let ringColor: NSColor = isDark
+            ? NSColor(white: 0.35, alpha: 1.0)
+            : NSColor(white: 0.75, alpha: 1.0)
+        let dotColor = NSColor.systemGreen
+
+        let rect = bounds.insetBy(dx: 1, dy: 1)
+        let ring = NSBezierPath(ovalIn: rect)
+        ring.lineWidth = 1
+        ringColor.setStroke()
+        ring.stroke()
+
+        let dotRect = rect.insetBy(dx: 2, dy: 2)
+        let dot = NSBezierPath(ovalIn: dotRect)
+        dotColor.setFill()
+        dot.fill()
     }
 }
 
