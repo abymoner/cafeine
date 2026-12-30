@@ -101,13 +101,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func showAbout(_ sender: Any) {
         let alert = NSAlert()
         alert.messageText = "Cafeine - Abym - 2026"
-        alert.informativeText = "Application macOS de barre de menus pour empêcher la mise en veille."
+        // Show the menu-bar cup as the alert icon for consistency.
+        alert.icon = symbolImage("cup.and.saucer.fill")
+        alert.informativeText = "Version \(appVersion())\nApplication macOS de barre de menus pour empêcher la mise en veille."
         alert.addButton(withTitle: "GitHub")
         alert.addButton(withTitle: "Fermer")
         let response = alert.runModal()
         if response == .alertFirstButtonReturn {
             NSWorkspace.shared.open(URL(string: "https://github.com/abymoner/cafeine")!)
         }
+    }
+
+    private func appVersion() -> String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "1.0"
+        return short
     }
 }
 
