@@ -8,7 +8,7 @@ IDENTIFIER = local.cafeine.app
 all: build
 
 build:
-	swift build -c release
+	swift build -c release -Xswiftc -target -Xswiftc arm64-apple-macosx11.0
 
 icns:
 	python3 scripts/make_icon.py
@@ -46,7 +46,9 @@ install: build icns
 		'	<key>CFBundleVersion</key>' \
 		'	<string>1</string>' \
 		'	<key>LSMinimumSystemVersion</key>' \
-		'	<string>13.0</string>' \
+		'	<string>11.0</string>' \
+		'	<key>LSUIElement</key>' \
+		'	<true/>' \
 		'</dict>' \
 		'</plist>' > $(APP_NAME)/Contents/Info.plist
 	cp -R $(APP_NAME) $(INSTALL_DIR)/

@@ -23,3 +23,15 @@ Guidance for agents working on the `cafeine` repository.
 - `screencapture` fails in this environment ("could not create image from display") because the Factory app lacks Screen Recording permission. Visual evidence via native capture is not available; note this rather than retrying.
 - `applicationWillTerminate` runs only on a normal Quit, not on `SIGTERM` (`kill`/`pkill`). A `SIGTERM`-driven quit leaves an orphaned `caffeinate`; verify cleanup with `pgrep -x caffeinate` after quitting.
 - Do not run heavy `swift build`/test commands concurrently; this machine is shared with other agents.
+
+## Project conventions
+
+- The status-bar cup and the bundle icon must stay the same SF Symbol (`cup.and.saucer.fill`). `scripts/make_icon.py` renders it to PNGs (via a Swift helper compiled on the fly) that `scripts/build_icns.py` packs into `.build/cafeine.icns`.
+- The « À propos » `NSAlert` shows the status-bar cup as `alert.icon` and the app version read from `CFBundleShortVersionString`; keep icon and version consistent with the bundle.
+
+## Release procedure
+
+- Build the DMG: `scripts/make_dmg.sh <version>` produces `.build/cafeine-<version>.dmg` (cafeine.app + an `Applications` shortcut), verified with `hdiutil verify`.
+- Publish with the GitHub CLI: `gh release create v<version> .build/cafeine-<version>.dmg --title "cafeine v<version>" --notes "..."`.
+- Check `gh auth status` before publishing; the app is unsigned, so the release notes must mention the right-click → Ouvrir workaround.
+- First release: v1.0 → https://github.com/abymoner/cafeine/releases/tag/v1.0
